@@ -1,0 +1,115 @@
+single responsibility(SRP)
+methodlar
+static method 
+instance method
+Polymorphism dəstəyi:instance method: Overriding mümkündür (runtime polymorphism).static method : Overriding mümkün deyil (amma overloading ola bilər).
+Əgər method obyektin vəziyyəti (state) ilə işləyirsə → Instance method. Əgər method ümumi utility əməliyyatı görürsə və obyektə bağlı deyilsə → Static method.
+ve ya qisasi obyektlere aid nese olacaqsa (mes, insanalarin herbirinde ) instance, serbestdirse hecbir obyekten asili deyilse static methoddu.
+static method classa aitd 
+
+pass-by-value ((referans gondermek) / deyer gondermek) .Primitive → dəyərin öz surəti gedir.Object → obyektin reference-i surət kimi gedir. Ona görə obyektin içini dəyişmək olar, amma obyektin özünü dəyişmək olmaz.(c++ dapass-by-referenceour yeni objectin referansinda deyise bilirik)
+
+composition (has-a, is-a) "Aggregation"
+encapsulation. Encapsulation → classın datasını qoruyur Abstraction → classın necə işlədiyini gizlədərək, nə etdiyini göstərir
+
+access modifier (public, protected, private, default (package-private))
+instance verable class verable
+static import (import → class-ı gətirir, static import → class-ın static üzvlərini (field və method) gətirir)
+(*) import (import package.*; → həmin package-dəki bütün class-ları gətirir, import static ClassName.*; → həmin class-ın bütün static üzvlərini gətirir (adi importdan Performans → ❌ fərq yoxdur,Oxunaqlılıq → ✔ konkret import daha yaxşıdır))
+POJO ve JavaBean  (POJO-Heç bir qayda yoxdur ,JavaBean-Müəyyən qaydaları var (private fields, getter/setter, no-arg constructor)) Hər JavaBean bir POJO-dur, amma hər POJO JavaBean deyil.
+
+Rekursiya (Sadə problemlərdə → loop istifadə etmək daha səmərəlidir Rekursiya → tree, graph, fayl strukturu kimi mürəkkəb hallarda daha yaxşı görünür)(Base case)(Fibonacci, factorial)
+Garbage Collector -heap-də istifadə olunmayan obyektləri təmizləyir
+Stack (Metod çağırışları və local dəyişənlər burada saxlanılır.) / heap(Obyektlərin özü burada yaradılır Heap-də obyektə referans varsa → obyekt yaşamağa davam edir. Heap-də referans yoxdursa(unreachable) → GC onu silə bilər.)
+pool anlayisi (hovuz)(String s = new String("Salam").intern(); // artıq pool-a gedir) (-128 ilə 127 arasındakı ədədlər üçün obyektlər cache-də saxlanılır.)
+cache yaddas (Öz cache mexanizmimiz )
+
+states / behaviour (State + Behavior → Obyektin özünü təyin edir.)
+static variable/ static methods/ instance varable / instance methods 
+Top-level class → static ola bilməz. Inner class → static ola bilər (static nested class).
+super()  super.  (this()  this.) super() və this() eyni constructor-da birlikdə istifadə edilə bilməz.(çünki ikisi də ilk sətrdə olmalıdır)-Eyni constructor-da ikisi birlikdə ola bilməz, amma fərqli constructor-lar arasında zəncirlə istifadə edilə bilər
+this()  Avtomatik çağırılmaz, özün yazmalısan, this yalnız obyekt dəyişənləri və obyekt metodları üçün keçərlidir.
+
+
+initialize (declare ) (Local variable-lar yalnız initialize edildikdən sonra istifadə oluna bilər).(Field-lar (instance variables) isə default dəyərlə gəlir → onlar explicit initialize olmadan istifadə oluna bilər)(Instance variable → obyektin özünə aid dəyişənlərdir.)
+jdk(javac,jave)=> java devolopment kit (JRE + Java proqramları yazmaq üçün compiler (javac) və digər development tools) //jre(jave) =>java runtime enviroment (JVM + Java proqramlarını işlətmək üçün lazım olan kitabxana (library) və digər resurslar)   //jvm(“Java proqramını icra edən mühərrik”,JRE + Java proqramları yazmaq üçün compiler (javac) və digər development tools) 
+JDK → JRE + Compiler + tools//JRE → JVM + Libraries//JVM → Bytecode-u icra edən virtual maşın
+
+modifier: access modifier//non-accesmodifier-Bunlar görünürlüyü yox, davranışı (behavior) idarə edən açar sözlərdir.
+primitiv types-stack memory-də saxlanılır.
+wrapper types-Heap memory-də obyekt kimi saxlanılır.(obyekti)
+Autoboxing (primitive → wrapper)
+Unboxing (wrapper → primitive) Autoboxing və Unboxing arxa planda avtomatik işləyir
+
+String Int Boolean Double obiyyekt yaratsalarda (pass-by-value) dular. (StringBuilder) (StringBuffer)
+Immutable obyektlər (String, Integer, Boolean, Double və primitivlerde s.) → dəyişməz, yeni obyekt yaradır  //Mutable obyektlər (StringBuilder, StringBuffer) → dəyişdirilə bilər, metoddakı dəyişiklik gerçək
+ArrayList, int[], və ya başqa mutable (dəyişən) obyektlər .Amma əgər metodda new ilə yeni obyekt yaradıb reference-in kopyasını dəyişsək, əsas obyektə təsir etməz.
+
+Static block
+
+instanceof
+
+is-a / has-a  (composition) field
+upcasting(implicit cast – avtomatik) /downcasting -(explicit cast – əl ilə)(ClassCastException) Downcasting etməzdən əvvəl obyektin tipini yoxlamaq lazımdır.
+Polimorphism -Method Overloading, Method Overriding
+Animal a = new Dog();
+Reference type (sol tərəf) → Kompilyator səviyyəsində hansı metodlara icazə verəcəyini müəyyən edir.(compile-time).
+Object type (sağ tərəf, new tərəfi) → Run-time zamanı hansı versiyanın işləyəcəyini təyin edir.(run-time)
+Yəni polimorfizm compile-time və run-time qərarlarının birləşməsidir.
+
+Declaration/ Initialization /Assignment
+Local variables → avtomatik initialize olunmur → istifadə etməzdən əvvəl sən verməlisən.əks halda compile-time error alırsan.
+
+
+Java-da override yalnız methodlarda olur.
+Overriding dedikdə biz inheritance (irsi əlaqə) zamanı superclass-da olan metodu, subclass-da eyni imza ilə yenidən yazmaq nəzərdə tutulur.
+Dəyişənlər (fields) və ya constructors override olunmur. //variable hiding
+
+@Override /(toStringin override olunmasi)
+final->const
+
+protected /bos(default, package variable(int a)) ->access modifier
+
+subclass/ superclass
+veriable hidden 
+
+hashCode
+class adlari boyukle baslayir ancaq .
+
+Exception->Throwable
+throw /throws/ multiple throws
+error->  (throwable)
+stack trace /printStackTrace 
+checked/ unchecked
+throw , throws ve multipl throws
+
+pointer
+
+Pattern
+
+abstract
+implement
+concrete method   
+inner class
+nested class
+unnamed class -arxada yaranan class abstract ve interfaced olur.
+
+methodun icindeki deyiseni public vs yazilmaz 
+
+ant vs maven
+
+
+interface-dəki bütün metodlar default olaraq public abstract-dır.
+
+interface-də dəyişənlər public static final-dır (yəni sabitlər).
+Interface → “nə edə bilər?” → davranış (behaviour) bildirir.
+
+Abstract class → “nədir?” → ümumi struktur (base class) bildirir.
+
+toString override
+global deyisen
+final, effectively final
+override ,implement
+Diamond Problem
+CI/CD
+
